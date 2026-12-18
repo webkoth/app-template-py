@@ -8,9 +8,15 @@ import { currentUserQuery, hasRank } from "@/lib/auth"
 
 const SECTIONS = [
   {
+    to: "/datasets",
+    title: "Таблицы",
+    text: "В проекте есть пример examples/prices.csv. Загрузите его и откройте сводку. Для трёх цен 10, 20 и 30 среднее равно 20.",
+    role: "viewer" as const,
+  },
+  {
     to: "/expenses",
     title: "Расходы",
-    text: "Образцовый раздел. Показывает, как устроена фича целиком.",
+    text: "Добавьте доставку за 350 ₽ и проверьте, что сумма выросла ровно на 350 ₽.",
     role: "viewer" as const,
   },
   {
@@ -22,7 +28,7 @@ const SECTIONS = [
   {
     to: "/docs",
     title: "Правила",
-    text: "Как здесь работают: правила проекта и команды доставки.",
+    text: "Порядок работы с ИИ-агентом и команды проекта.",
     role: "viewer" as const,
   },
 ]
@@ -36,9 +42,8 @@ export function HomePage() {
       <BootstrapWarning user={user} />
       <h1 className="text-3xl font-semibold">Стартовый шаблон на Python</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">
-        Это заготовка внутреннего приложения: вход, роли, журнал аудита и
-        образцовая фича. Когда появится первая настоящая функция, эту страницу
-        переписывают под неё — сам маршрут несущий, сюда ведёт вход.
+        Начните со сводки по учебной таблице. Затем опишите ИИ-агенту
+        свой отчёт и укажите, на каких данных проверить результат.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {SECTIONS.filter((s) => hasRank(user.role, s.role)).map((section) => (
