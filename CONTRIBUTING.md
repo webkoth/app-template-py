@@ -17,6 +17,7 @@
 Тесты Python сбрасывают её схему целиком.
 
 ```bash
+node scripts/verify-agents.mjs
 make check
 cd frontend && npx playwright install chromium && npx playwright test
 ```
@@ -28,3 +29,7 @@ cd frontend && npx playwright install chromium && npx playwright test
 В предложении изменений опишите задачу, способ проверки и результат.
 Сопровождающие используют [порядок слияния](docs/commands/ship.md).
 В исходном шаблоне GitHub выполняет проверки и пропускает серверные задания.
+
+Если переносите изменения в существующее приложение с обученными моделями,
+проверьте их на отдельной копии данных. При смене версии scikit-learn
+заново обучите модели на исходных данных до переключения пользователей.

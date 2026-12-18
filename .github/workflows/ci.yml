@@ -40,7 +40,7 @@ jobs:
       APP_AUTH_SECRET: ci-build-secret-not-used-anywhere-real
       COOKIE_SECURE: "false"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       # Вторая база. Контейнер Postgres заводит только одну — ту, что в
       # POSTGRES_DB, — а тестам нужны две: прогон pytest сбрасывает схему
@@ -56,12 +56,12 @@ jobs:
         # выше v7 нет вовсе, и @v10 не разрешается — прогон падает на
         # подготовке job, до единой своей команды. Проверено первым же
         # настоящим прогоном.
-        uses: astral-sh/setup-uv@v10.0.1
+        uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.14"
           enable-cache: true
 
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -75,6 +75,7 @@ jobs:
       # npm ci обязателен ДО `make check`: половину фронтенда тот проверяет
       # только при существующем frontend/node_modules, а без него громко
       # отказывается работать. Порядок здесь несущий, а не косметический.
+      - run: node scripts/verify-agents.mjs
       - run: npm ci
         working-directory: frontend
 

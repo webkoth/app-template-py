@@ -1,5 +1,5 @@
 ---
-description: Логи контура
+description: Разобрать ошибку, скрыв ключи и личные данные
 ---
 
-Прочитай `docs/commands/logs.md` и выполни его шаги.
+Прочитай AGENTS.md и выполни docs/commands/logs.md с учётом запроса пользователя.

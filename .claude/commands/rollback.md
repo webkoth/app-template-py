@@ -1,5 +1,6 @@
 ---
-description: Вернуть предыдущую доставку
+description: По подтверждению владельца отменить конкретное обновление подключённого приложения
+disable-model-invocation: true
 ---
 
-Прочитай `docs/commands/rollback.md` и выполни его шаги.
+Прочитай AGENTS.md и выполни docs/commands/rollback.md с учётом запроса пользователя.

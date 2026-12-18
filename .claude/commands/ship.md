@@ -1,5 +1,6 @@
 ---
-description: Доставить изменения на боевой контур
+description: По просьбе владельца отправить проверенные изменения на GitHub
+disable-model-invocation: true
 ---
 
-Прочитай `docs/commands/ship.md` и выполни его шаги.
+Прочитай AGENTS.md и выполни docs/commands/ship.md с учётом запроса пользователя.
