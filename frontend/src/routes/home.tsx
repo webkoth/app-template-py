@@ -42,8 +42,8 @@ export function HomePage() {
       <BootstrapWarning user={user} />
       <h1 className="text-3xl font-semibold">Стартовый шаблон на Python</h1>
       <p className="mt-2 max-w-2xl text-muted-foreground">
-        Начните со сводки по учебной таблице. Затем опишите ИИ-агенту
-        свой отчёт и укажите, на каких данных проверить результат.
+        В разделе «Таблицы» загрузите свой файл и посмотрите сводку.
+        Для первого запуска подойдёт examples/prices.csv из папки проекта.
       </p>
       <div className="mt-8 grid gap-4 sm:grid-cols-2">
         {SECTIONS.filter((s) => hasRank(user.role, s.role)).map((section) => (
