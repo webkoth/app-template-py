@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { expect, test } from "@playwright/test"
 
 test.beforeEach(async ({ page }) => {
@@ -42,7 +43,7 @@ test("таблица загружается, считается в фоне и �
   await page.getByLabel("Файл").setInputFiles({
     name,
     mimeType: "text/csv",
-    buffer: Buffer.from("город,цена\nА,10\nБ,20\nА,30\n", "utf-8"),
+    buffer: readFileSync(new URL("../../../examples/prices.csv", import.meta.url)),
   })
 
   // Ответ на загрузку ждётся вместе с кликом, а не после него: запрос
