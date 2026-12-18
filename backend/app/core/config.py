@@ -58,7 +58,7 @@ class Settings(BaseSettings):
     # рабочей базе нельзя.
     database_url_e2e: str | None = None
 
-    # Учебный пароль разрешён только локально.
+    # Пароль по умолчанию разрешён только локально.
     app_bootstrap_login: str = "admin"
     app_bootstrap_password: str = "admin"
     app_bootstrap_name: str = "Администратор"
