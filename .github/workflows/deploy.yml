@@ -32,7 +32,7 @@ jobs:
       APP_AUTH_SECRET: e2e-secret-not-used-anywhere-real-000000
       COOKIE_SECURE: "false"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
       # Вторая база. Контейнер Postgres заводит только одну — ту, что в
       # POSTGRES_DB, — а тестам нужны две: прогон pytest сбрасывает схему
       # целиком, и делать это в базе, на которой проверяются миграции,
@@ -45,11 +45,11 @@ jobs:
       # Полная версия, а не «@v10»: подвижного мажорного тега выше v7 у
       # setup-uv нет, и @v10 не разрешается — прогон падает на подготовке
       # job, до единой своей команды. Проверено первым настоящим прогоном.
-      - uses: astral-sh/setup-uv@v10.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           python-version: "3.14"
           enable-cache: true
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm
@@ -60,6 +60,7 @@ jobs:
       # npm ci обязателен ДО `make check`: половину фронтенда тот проверяет
       # только при существующем frontend/node_modules, а без него громко
       # отказывается работать.
+      - run: node scripts/verify-agents.mjs
       - run: npm ci
         working-directory: frontend
 
@@ -94,13 +95,13 @@ jobs:
       # обязан совпасть с тем, с которым будет вызван app-provision.
       SLUG: apptemplatepy
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7.0.1
 
       # Фронтенд собирается ЗДЕСЬ, а не на сервере. Так на контуре не
       # оказывается ни Node, ни node_modules: человек, выбравший
       # Python-шаблон, не обнаруживает в бою вторую экосистему. Побочно это
       # снимает с сервера самый прожорливый шаг доставки.
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 24
           cache: npm

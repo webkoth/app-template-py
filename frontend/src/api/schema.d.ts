@@ -408,7 +408,10 @@ export interface components {
         };
         /** Body_create_dataset_api_datasets_post */
         Body_create_dataset_api_datasets_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** BuildInfo */

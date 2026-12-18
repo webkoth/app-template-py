@@ -1,3 +1,4 @@
+import asyncio
 from pathlib import Path
 
 from fastapi import FastAPI
@@ -119,12 +120,24 @@ async def _ask(app: FastAPI, path: str) -> bytes:
     """
     chunks: list[bytes] = []
 
+    # Клиент отправляет один запрос. При повторном чтении Starlette ждёт
+    # отключения, пока параллельная задача отдаёт файл.
+    sent = False
+    finished = asyncio.Event()
+
     async def receive():
-        return {"type": "http.request", "body": b"", "more_body": False}
+        nonlocal sent
+        if not sent:
+            sent = True
+            return {"type": "http.request", "body": b"", "more_body": False}
+        await finished.wait()
+        return {"type": "http.disconnect"}
 
     async def send(message) -> None:
         if message["type"] == "http.response.body":
             chunks.append(message.get("body", b""))
+            if not message.get("more_body", False):
+                finished.set()
 
     await app(
         {
@@ -161,6 +174,8 @@ async def test_the_build_is_not_a_way_out_of_the_directory(tmp_path, monkeypatch
 
     app = FastAPI()
     static.mount_frontend(app)
+
+    assert await _ask(app, "/index.html") == (dist / "index.html").read_bytes()
 
     # Пути уже раскодированы — ровно в таком виде их отдаёт uvicorn, %2F он
     # разворачивает в разделитель сам.
