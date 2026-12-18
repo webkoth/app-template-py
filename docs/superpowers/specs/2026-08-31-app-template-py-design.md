@@ -29,7 +29,7 @@ Python, и для задач, где бэкенд на Python объективн
   `included` / `available` / `absent` / `removed`;
 - команды `/onboarding`, `/ship`, `/status`, `/logs`, `/rollback` с текстами
   в `docs/commands/`;
-- общий VPS 161.104.50.20 и **тот же самый** `app-provision <слаг>`;
+- общий VPS 192.0.2.1 и **тот же самый** `app-provision <слаг>`;
 - внешний вид: Tailwind, shadcn/ui в стиле `base-vega` на Base UI, иконки
   lucide, пять тем оформления, витрина `/design`;
 - языковые конвенции: интерфейс по-русски, код по-английски, conventional
@@ -345,7 +345,7 @@ app-template-py/
 
 ## Контур и провижининг
 
-Общий VPS 161.104.50.20. `app-provision <слаг>` используется **без правок**:
+Общий VPS 192.0.2.1. `app-provision <слаг>` используется **без правок**:
 он заводит базу и роль, каталог `/var/www/<слаг>`, `.env` с секретами,
 `.deploy-env` с портом из диапазона 3020–3099, два SSH-ключа, vhost в
 `/etc/nginx/conf.d/`, сертификат, ночной `pg_dump` с хранением 14 дней плюс

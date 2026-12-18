@@ -8,6 +8,7 @@ on:
 
 jobs:
   check:
+    if: github.repository != 'webkoth/app-template-py' && vars.SERVER_ENABLED == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Проверить свежесть ночной копии

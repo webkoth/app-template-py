@@ -8449,7 +8449,7 @@ git commit -m "feat: типизированный клиент API из схем
 - [x] **Шаг 1: Скопировать модуль тем и его тесты**
 
 ```bash
-SRC=/Users/minas/projects/app-template
+SRC=/Users/example/projects/app-template
 mkdir -p frontend/src/lib/design frontend/scripts
 cp $SRC/lib/design/{themes,css,apply}.ts frontend/src/lib/design/
 cp $SRC/lib/design/{themes,css,apply}.test.ts frontend/src/lib/design/
@@ -10543,7 +10543,7 @@ git commit -m "feat: экран журнала аудита"
 - [x] **Шаг 1: Перенести витрину из эталона**
 
 ```bash
-SRC=/Users/minas/projects/app-template
+SRC=/Users/example/projects/app-template
 mkdir -p frontend/src/routes/design-parts
 cp $SRC/app/design/_components/showcase-*.tsx frontend/src/routes/design-parts/
 cp $SRC/app/design/_components/theme-picker.tsx frontend/src/routes/design-parts/
@@ -11787,7 +11787,7 @@ git commit -m "ci: ежедневная проверка свежести рез
 - [x] **Шаг 0: Перенести скиллы порядка работы**
 
 ```bash
-SRC=/Users/minas/projects/app-template/.claude/skills
+SRC=/Users/example/projects/app-template/.claude/skills
 mkdir -p .claude/skills
 cp -R $SRC/brainstorming $SRC/writing-plans $SRC/executing-plans .claude/skills/
 ```
@@ -11809,7 +11809,7 @@ cp -R $SRC/brainstorming $SRC/writing-plans $SRC/executing-plans .claude/skills/
 Взять `AGENTS.md` эталона как основу:
 
 ```bash
-cp /Users/minas/projects/app-template/AGENTS.md AGENTS.md
+cp /Users/example/projects/app-template/AGENTS.md AGENTS.md
 ```
 
 Затем внести правки. **Переносится слово в слово** (не трогать): заголовок и
@@ -12094,7 +12094,7 @@ git commit -m "docs: правила работы над проектом"
 - [x] **Шаг 1: Перенести тексты команд из эталона**
 
 ```bash
-SRC=/Users/minas/projects/app-template
+SRC=/Users/example/projects/app-template
 mkdir -p docs/commands .claude/commands .cursor/commands
 cp $SRC/docs/commands/*.md docs/commands/
 cp $SRC/.claude/commands/*.md .claude/commands/
@@ -12300,7 +12300,7 @@ git commit -m "docs: команды установки, доставки, сос
 - [x] **Шаг 1: Перенести структуру из эталона**
 
 ```bash
-cp /Users/minas/projects/app-template/CHECKLIST.md CHECKLIST.md
+cp /Users/example/projects/app-template/CHECKLIST.md CHECKLIST.md
 ```
 
 - [x] **Шаг 2: Переписать таблицу «Что приложение умеет»**
