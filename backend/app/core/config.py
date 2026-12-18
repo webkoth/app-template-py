@@ -58,10 +58,7 @@ class Settings(BaseSettings):
     # рабочей базе нельзя.
     database_url_e2e: str | None = None
 
-    # Первая учётная запись. Значения по умолчанию стоят здесь, а не только в
-    # .env.example: контур без этих переменных должен пускать той же парой, а
-    # не оставаться без входа вовсе. Проверки силы пароля нет намеренно — она
-    # противоречила бы заданному значению.
+    # Учебный пароль разрешён только локально.
     app_bootstrap_login: str = "admin"
     app_bootstrap_password: str = "admin"
     app_bootstrap_name: str = "Администратор"
@@ -138,6 +135,16 @@ class Settings(BaseSettings):
                 "на боевом контуре кука сессии обязана быть Secure "
                 "(COOKIE_SECURE=true): контур под HTTPS"
             )
+        if self.app_env == "production":
+            if "app_bootstrap_password" not in self.model_fields_set:
+                self.app_bootstrap_password = ""
+            elif (
+                self.bootstrap_enabled and len(self.app_bootstrap_password.strip()) < 16
+            ):
+                raise ValueError(
+                    "APP_BOOTSTRAP_PASSWORD должен содержать не менее 16 символов. "
+                    "Пустая строка отключает первый вход."
+                )
         if self.job_stale_after_seconds < 3 * self.job_heartbeat_seconds:
             # Отбор задачи раньше, чем воркер успевает поставить отметку, —
             # это отбор у живого: два воркера считают одно и то же, и второй

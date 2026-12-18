@@ -72,6 +72,30 @@ def test_production_with_secure_cookie_is_valid():
         **{**BASE, "APP_ENV": "production", "COOKIE_SECURE": "true"},
     )
     assert s.cookie_secure is True
+    assert not s.bootstrap_enabled
+
+
+@pytest.mark.parametrize("password", ["admin", "x" * 15, "  " + "x" * 15])
+def test_production_rejects_short_bootstrap_password(password):
+    with pytest.raises(ValidationError, match="APP_BOOTSTRAP_PASSWORD"):
+        Settings(
+            _env_file=None,
+            **BASE,
+            APP_ENV="production",
+            COOKIE_SECURE="true",
+            APP_BOOTSTRAP_PASSWORD=password,
+        )
+
+
+def test_production_accepts_explicit_first_password():
+    s = Settings(
+        _env_file=None,
+        **BASE,
+        APP_ENV="production",
+        COOKIE_SECURE="true",
+        APP_BOOTSTRAP_PASSWORD="x" * 16,
+    )
+    assert s.bootstrap_enabled
 
 
 def test_async_url_swaps_driver():
