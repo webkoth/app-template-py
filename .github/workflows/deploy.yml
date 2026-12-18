@@ -143,7 +143,7 @@ jobs:
           if [ -n "$missing" ]; then
             echo "::error::Контур не заведён: нет секретов$missing." \
               "Проверки пройдены, доставлять некуда." \
-              "Заведи контур командой /onboarding — шаги G и H."
+              "Проверь настройку сервера по DEPLOYMENT.md."
             exit 1
           fi
 
@@ -212,7 +212,7 @@ jobs:
           # после uv sync и ДО pm2 reload. На контуре остаётся старая
           # статика, процесс со старым кодом в памяти и новая схема.
           # Воспроизведено на живой базе. Поэтому откат оставляет файлы
-          # миграций на месте — см. шаг 3 docs/commands/rollback.md.
+          # миграций на месте — см. шаг 3 docs/workflows/rollback.md.
           uv run alembic upgrade head
 
           export PM2_HOME=/home/deploy/.pm2

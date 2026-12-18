@@ -1,44 +1,41 @@
-// Одна инструкция на задачу. Проверяем ссылки для всех трёх редакторов
-// даже в распакованном ZIP без Git, сервера и установленных библиотек.
+// Работает и в ZIP без Git, установленных пакетов и базы данных.
 import assert from "node:assert/strict"
 import { readFileSync, readdirSync } from "node:fs"
 
 const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf8")
 const files = (path) => readdirSync(new URL("../" + path, import.meta.url)).sort()
-const guide = read("COMMANDS.md")
-const commands = files("docs/commands").filter((name) => name.endsWith(".md"))
-const skills = files(".claude/skills").filter((name) => !name.startsWith("LICENSE"))
-const entries = new Set()
+const entry = "docs/commands/onboarding.md"
+const rules = read("AGENTS.md")
 
-function entry(name, target) {
-  const id = "app-" + name
-  const path = ".agents/skills/" + id + "/SKILL.md"
-  const s = read(path)
-  assert(!entries.has(id), "Повтор имени " + id)
-  entries.add(id)
-  assert(s.includes("\nname: " + id + "\n") && s.includes(target), path)
-  assert(guide.includes("$" + id + "`") && guide.includes("](" + target + ")"), target)
+assert.deepEqual(files("docs/commands"), ["onboarding.md"])
+for (const editor of [".claude", ".cursor"]) {
+  const dir = editor + "/commands"
+  assert.deepEqual(files(dir), ["onboarding.md"], dir)
+  assert(read(dir + "/onboarding.md").includes(entry), dir)
 }
 
-for (const file of commands) {
-  const name = file.slice(0, -3)
-  const target = "docs/commands/" + file
-  assert(read(target).startsWith("# /" + name + " "), target)
-  for (const editor of [".claude", ".cursor"]) {
-    const wrapper = editor + "/commands/" + file
-    assert(read(wrapper).includes(target), wrapper)
+const codex = ".agents/skills"
+const projectEntries = files(codex).filter((name) => name.startsWith("app-"))
+assert.deepEqual(projectEntries, ["app-onboarding"])
+const wrapper = read(codex + "/app-onboarding/SKILL.md")
+assert(wrapper.includes("\nname: app-onboarding\n") && wrapper.includes(entry))
+assert(read(entry).includes("../workflows/check.md"))
+
+for (const name of ["check", "status", "logs", "ship", "rollback"]) {
+  const path = "docs/workflows/" + name + ".md"
+  assert(rules.includes(path) && read(path).startsWith("# "), path)
+}
+for (const name of ["brainstorming", "writing-plans", "executing-plans",
+  "test-driven-development", "systematic-debugging", "shadcn"]) {
+  const path = ".claude/skills/" + name + "/SKILL.md"
+  const header = read(path).split("---")[1]
+  assert(header.includes("user-invocable: false") && rules.includes(path), path)
+}
+for (const path of ["README.md", "COMMANDS.md", "AGENTS.md", entry, "CLAUDE.md", ".cursor/rules/project.mdc"]) {
+  const text = read(path)
+  assert(!/(?:^|[\s`(])(?:\/|\$app-)(check|status|logs|ship|rollback)\b/m.test(text), path)
+  if (["README.md", "COMMANDS.md"].includes(path)) {
+    assert(text.includes("/onboarding") && text.includes("$app-onboarding"), path)
   }
-  entry(name, target)
 }
-
-for (const name of skills) {
-  const target = ".claude/skills/" + name + "/SKILL.md"
-  assert(read(target).includes("\nname: " + name + "\n"), target)
-  entry(name, target)
-}
-
-for (const name of ["ship", "rollback"]) {
-  assert(read(".claude/commands/" + name + ".md").includes("disable-model-invocation: true"))
-  assert(read(".agents/skills/app-" + name + "/agents/openai.yaml").includes("allow_implicit_invocation: false"))
-}
-console.log("Проверены команды (" + commands.length + ") и навыки (" + skills.length + ")")
+console.log("Проверены запуск, пять внутренних инструкций и шесть навыков")

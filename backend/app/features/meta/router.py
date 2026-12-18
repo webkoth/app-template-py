@@ -46,11 +46,13 @@ DocumentName = Literal[
 DOCUMENTS: dict[DocumentName, Path] = {
     "agents": REPO_ROOT / "AGENTS.md",
     "checklist": REPO_ROOT / "CHECKLIST.md",
-    "onboarding": REPO_ROOT / "docs" / "commands" / "onboarding.md",
-    "ship": REPO_ROOT / "docs" / "commands" / "ship.md",
-    "status": REPO_ROOT / "docs" / "commands" / "status.md",
-    "logs": REPO_ROOT / "docs" / "commands" / "logs.md",
-    "rollback": REPO_ROOT / "docs" / "commands" / "rollback.md",
+    "onboarding": REPO_ROOT / "COMMANDS.md",
+    # Сохраняем старые адреса справки для существующих клиентов.
+    # На странице приложения эти процедуры больше не предлагаются как команды.
+    "ship": REPO_ROOT / "docs" / "workflows" / "ship.md",
+    "status": REPO_ROOT / "docs" / "workflows" / "status.md",
+    "logs": REPO_ROOT / "docs" / "workflows" / "logs.md",
+    "rollback": REPO_ROOT / "docs" / "workflows" / "rollback.md",
 }
 
 

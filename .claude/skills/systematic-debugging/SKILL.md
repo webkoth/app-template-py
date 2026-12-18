@@ -1,11 +1,12 @@
 ---
 name: systematic-debugging
 description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+user-invocable: false
 ---
 
 # Systematic Debugging
 
-Прочитай AGENTS.md и docs/commands/check.md. Используй только отдельную тестовую базу. Проверки и исправления выполняй локально.
+Прочитай AGENTS.md и docs/workflows/check.md. Используй только отдельную тестовую базу. Проверки и исправления выполняй локально.
 
 ## Overview
 
@@ -188,7 +189,7 @@ You MUST complete each phase before proceeding to the next.
    - Test passes now?
    - No other tests broken?
    - Issue actually resolved?
-   - Follow `docs/commands/check.md` and report what you actually verified
+   - Follow `docs/workflows/check.md` and report what you actually verified
 
 4. **If Fix Doesn't Work**
    - STOP

@@ -70,4 +70,4 @@ try {
 writeFileSync(THEME_CSS, updated, "utf8")
 console.log(`Тема «${theme.label}» применена в ${THEME_CSS}.`)
 console.log("Проверь глазами: npm run dev, обе темы, светлая и тёмная.")
-console.log("На контур правка уедет только через /ship.")
+console.log("Тема изменена локально. Публикацию можно отдельно попросить у агента.")

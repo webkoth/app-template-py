@@ -12,19 +12,15 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 // запроса, а тип пути сгенерирован из схемы. Проверено зондом — строка
 // { name: "выдуманное" } в этом списке роняет tsc на вызове api.GET.
 const DOCUMENTS = [
-  { name: "agents", label: "Правила" },
+  { name: "onboarding", label: "Первый запуск" },
   { name: "checklist", label: "Что умеет" },
-  { name: "onboarding", label: "Установка" },
-  { name: "ship", label: "Доставка" },
-  { name: "status", label: "Состояние" },
-  { name: "logs", label: "Логи" },
-  { name: "rollback", label: "Откат" },
+  { name: "agents", label: "Правила" },
 ] as const
 
 type DocumentName = (typeof DOCUMENTS)[number]["name"]
 
 export function DocsPage() {
-  const [current, setCurrent] = useState<DocumentName>("agents")
+  const [current, setCurrent] = useState<DocumentName>("onboarding")
 
   // Переменная зовётся doc, а не document: имя document занято глобальным
   // объектом страницы, и внутри компонента оно бы его перекрыло — код,
@@ -45,17 +41,7 @@ export function DocsPage() {
 
   return (
     <PageMain>
-      <h1 className="text-3xl font-semibold">Правила и команды</h1>
-      <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
-        Файлы репозитория, прочитанные с диска: те же самые, что читает агент.
-        Это не копия и не пересказ — расходиться им негде.
-      </p>
-      {/* overflow-x-auto: семь вкладок в строку не помещаются на узком
-          экране, и без прокрутки последние («Логи», «Откат») оказывались за
-          краем страницы — нажать их было нечем. overflow-y-hidden рядом
-          обязателен: браузер, увидев прокрутку по одной оси, включает
-          автоматическую и по второй, и рядом с полосой прокрутки внизу
-          появлялась ещё одна, вертикальная, на высоту в один пиксель. */}
+      <h1 className="text-3xl font-semibold">Работа с ИИ</h1>
       <Tabs
         value={current}
         onValueChange={(v) => setCurrent(v as DocumentName)}

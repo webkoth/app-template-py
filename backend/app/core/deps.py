@@ -90,7 +90,7 @@ def require_role(minimum: Role) -> Callable[[CurrentUser], Awaitable[CurrentUser
         if not has_rank(user.role, minimum):
             # В журнал аудита не пишем — там мутации данных, а это отказ. Но
             # в серверный лог попасть обязано: иначе о попытках обойти права
-            # не узнает никто, а посмотреть их можно только через /logs.
+            # не узнает никто. См. docs/workflows/logs.md.
             logger.warning(
                 "доступ отклонён: %s (%s) требовалось %s",
                 user.login,

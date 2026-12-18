@@ -44,8 +44,8 @@ GitHub Actions `SERVER_ENABLED` со значением `true`. После эт�
 
 ## Дальнейшая работа
 
-[Выпуск изменений](docs/commands/ship.md) · [Состояние](docs/commands/status.md) ·
-[Журналы](docs/commands/logs.md) · [Откат кода](docs/commands/rollback.md)
+[Выпуск изменений](docs/workflows/ship.md) · [Состояние](docs/workflows/status.md) ·
+[Журналы](docs/workflows/logs.md) · [Откат кода](docs/workflows/rollback.md)
 
 Чтобы остановить последующие автоматические публикации, отключите SERVER_ENABLED.
 Это не останавливает уже запущенное приложение. Проверка свежести резервной
