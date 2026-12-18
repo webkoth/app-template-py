@@ -17,6 +17,8 @@ test("справка открывает первый запуск без спи�
   ])
   await expect(page.getByText("/onboarding", { exact: true })).toBeVisible()
   await expect(page.getByText("$app-onboarding", { exact: true })).toBeVisible()
+  await expect(page.getByText("brainstorming", { exact: true })).toBeVisible()
+  await expect(page.getByText(/новую сессию/i)).toBeVisible()
   await expect(
     page.getByText(/(?:\/|\$app-)(?:check|status|logs|ship|rollback)\b/)
   ).toHaveCount(0)
