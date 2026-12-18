@@ -265,7 +265,7 @@ async def test_the_key_never_leaves_the_client(live, caplog, handler):
 
     Требование проекта, а не пожелание: текст исключения из воркера
     записывается в задачу и показывается на экране, а трейсбек уходит в лог
-    контура, который читают через `/logs`.
+    контура, который читают по инструкции docs/workflows/logs.md.
 
     Путь утечки здесь не выдуманный: httpx кладёт адрес запроса в текст
     `HTTPStatusError` («Client error '401 Unauthorized' for url ...»), а ключ

@@ -240,7 +240,7 @@ def register_error_handlers(app: FastAPI) -> None:
     async def _unexpected(request: Request, exc: Exception) -> JSONResponse:
         # Наружу — ничего о причине: текст исключения регулярно содержит
         # кусок запроса, путь на диске или адрес базы. Подробности идут в
-        # лог, который читают через /logs.
+        # лог, который читают по инструкции docs/workflows/logs.md.
         logger.exception("необработанный сбой на %s", request.url.path)
         return JSONResponse(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,

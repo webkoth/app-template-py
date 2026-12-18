@@ -1,11 +1,12 @@
 ---
 name: test-driven-development
 description: Use when implementing any feature or bugfix, before writing implementation code
+user-invocable: false
 ---
 
 # Test-Driven Development (TDD)
 
-Прочитай AGENTS.md и docs/commands/check.md. Используй только отдельную тестовую базу. Проверки и исправления выполняй локально.
+Прочитай AGENTS.md и docs/workflows/check.md. Используй только отдельную тестовую базу. Проверки и исправления выполняй локально.
 
 ## Overview
 

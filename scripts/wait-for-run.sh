@@ -7,7 +7,7 @@
 #   sh scripts/wait-for-run.sh deploy.yml <sha>
 #
 # Зачем отдельный скрипт вместо строчки в командах. Раньше все четыре места
-# (`/ship` дважды, `/rollback`, установка) звали
+# (отправка дважды, откат, установка) звали
 #
 #   gh run watch $(gh run list --branch main -L1 --json databaseId -q ...)
 #
