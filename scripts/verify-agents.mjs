@@ -19,7 +19,39 @@ const projectEntries = files(codex).filter((name) => name.startsWith("app-"))
 assert.deepEqual(projectEntries, ["app-onboarding"])
 const wrapper = read(codex + "/app-onboarding/SKILL.md")
 assert(wrapper.includes("\nname: app-onboarding\n") && wrapper.includes(entry))
-assert(read(entry).includes("../workflows/check.md"))
+// Установка заканчивается входом. Сбор требований относится к новой сессии.
+const setup = read(entry)
+assert(
+  setup.includes("scripts/local-demo.mjs") &&
+    setup.includes("первого администратора")
+)
+assert(
+  !/CHECKLIST|brainstorming|workflows\/check|начать со своей задачи|реализуй первый сценарий/i.test(
+    setup,
+  )
+)
+for (const command of [
+  "uv sync --frozen --group lint",
+  "npm ci",
+  "make migrate",
+  "make dev",
+  "python -m app.worker",
+]) {
+  assert(setup.includes(command), command)
+}
+for (const path of ["AGENTS.md", "README.md", "COMMANDS.md", "ONBOARDING.md"]) {
+  const text = read(path)
+  assert(
+    /нов(ую|ой|ая) сесси/iu.test(text) &&
+      text.includes("brainstorming") &&
+      text.includes("Superpowers"),
+    path,
+  )
+}
+assert(
+  rules.includes("docs/superpowers/specs/") &&
+    rules.includes("docs/superpowers/plans/")
+)
 
 for (const name of ["check", "status", "logs", "ship", "rollback"]) {
   const path = "docs/workflows/" + name + ".md"
